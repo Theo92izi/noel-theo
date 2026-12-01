@@ -9,10 +9,11 @@ const PROFILES = [
   {id:'laurine',name:'Laurine',avatar:'/avatars/laurine.png'},
   {id:'maman',name:'Christelle',avatar:'/avatars/maman.png'},
   {id:'dino',name:'Dino',avatar:'/avatars/dino.png'},
+  {id:'fantine-enzo-maya',name:'Fantine Enzo et Maya',avatar:'/avatars/Maya%20Fantine%20et%20Enzo.png'},
 ];
 const priorityOptions = [{value:'coup_de_coeur',label:'Coup de cœur'},{value:'envie',label:'Très envie'},{value:'idee',label:'Une idée'}];
 const emptyGift={title:'',description:'',product_url:'',image_url:'',price_eur:'',priority:'envie'};
-const PEOPLE_EMAILS={theo:'theoarnal82@gmail.com',laurine:'laurine.delage531@gmail.com',maman:'mchristellemarty82@gmail.com',dino:'lionel.delage531@orange.fr'};
+const PEOPLE_EMAILS={theo:'theoarnal82@gmail.com',laurine:'laurine.delage531@gmail.com',maman:'mchristellemarty82@gmail.com',dino:'lionel.delage531@orange.fr','fantine-enzo-maya':'fantine-enzo-maya@noel.invalid'};
 const SMALL_ICONS=['🎉','✨','🎊','🎁','⭐','❄️'];
 
 async function api(action, data) {

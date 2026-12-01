@@ -4,12 +4,14 @@ import { createClient } from '@supabase/supabase-js';
 const COOKIE = '__Host-noel_profile';
 const MONTH = 30 * 24 * 60 * 60;
 const EMAILS = {
+  'fantine-enzo-maya': 'fantine-enzo-maya@noel.invalid',
   theo: 'theoarnal82@gmail.com',
   laurine: 'laurine.delage531@gmail.com',
   maman: 'mchristellemarty82@gmail.com',
   dino: 'lionel.delage531@orange.fr',
 };
 const AVATARS = {
+  'fantine-enzo-maya': '/avatars/Maya%20Fantine%20et%20Enzo.png',
   theo: '/favicon.png',
   laurine: '/avatars/laurine.png',
   maman: '/avatars/maman.png',
@@ -90,6 +92,7 @@ export default async function handler(req,res) {
         {id:'laurine',name:'Laurine',avatar:AVATARS.laurine},
         {id:'maman',name:'Christelle',avatar:AVATARS.maman},
         {id:'dino',name:'Dino',avatar:AVATARS.dino},
+        {id:'fantine-enzo-maya',name:'Fantine Enzo et Maya',avatar:AVATARS['fantine-enzo-maya']},
       ]});
     }
     if (action==='session' && req.method==='GET') return res.json({profile});
@@ -106,6 +109,10 @@ export default async function handler(req,res) {
         if (!allowed) return fail(res,429,'Trop de tentatives. Réessaie dans 15 minutes.');
         if (!safeEqual(req.body?.pin||'',process.env.OWNER_PIN)) return fail(res,401,'Code incorrect');
         await db.rpc('noel_clear_pin_attempts',{visitor:fingerprint});
+      }
+      if (id==='fantine-enzo-maya') {
+        const {error}=await db.from('family_members').upsert({email:EMAILS[id],display_name:'Fantine Enzo et Maya',role:'participant',avatar_url:AVATARS[id]},{onConflict:'email'});
+        if(error) throw error;
       }
       setSession(res,id);
       return res.json({ok:true,profile:id});
